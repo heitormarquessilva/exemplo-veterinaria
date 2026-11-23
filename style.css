@@ -34,10 +34,11 @@ h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 h3 { font-size: 1.3rem; }
 
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--ipe); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--lagoa); outline-offset: 3px; border-radius: 4px; }
 
 .pular { position: absolute; left: -999px; top: 8px; background: var(--ipe); padding: 8px 12px; z-index: 10; }
 .pular:focus { left: 8px; }
+.servicos :focus-visible, .rodape :focus-visible { outline-color: var(--ipe); }
 
 /* Topo */
 .topo {
@@ -119,12 +120,14 @@ address { font-style: normal; font-size: 1.2rem; }
 .horarios th, .horarios td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--linha); }
 .horarios th { font-weight: 500; }
 .horarios td { text-align: right; }
+.mapa-bloco { display: flex; flex-direction: column; gap: 8px; }
+.mapa-bloco a { color: var(--lagoa); font-weight: 600; }
 .mapa { width: 100%; min-height: 420px; height: 100%; border: 0; border-radius: var(--raio); }
 
 /* Rodapé */
 .rodape { background: var(--lagoa-escura); color: #d5e2dc; padding: 40px clamp(16px, 4vw, 48px); font-size: .92rem; }
 .rodape p { max-width: 1140px; margin: 0 auto 6px; }
-.assinatura { margin-top: 18px !important; }
+.rodape .assinatura { margin-top: 18px; }
 .assinatura a { color: var(--ipe); }
 
 /* Celular */
@@ -135,9 +138,12 @@ address { font-style: normal; font-size: 1.2rem; }
   .placa { left: 12px; right: 12px; bottom: 12px; max-width: none; }
 }
 @media (max-width: 600px) {
-  .topo nav { display: none; }
+  .topo { flex-wrap: wrap; gap: 12px 16px; }
   .topo .botao-pequeno { margin-left: auto; }
+  .topo nav { order: 3; width: 100%; margin-left: 0; gap: 18px; }
   .lista-servicos, .pessoas, .faixa-foto { grid-template-columns: 1fr; }
   .lista-servicos > div { padding-right: 0; }
-  .mapa { min-height: 300px; }
+  .mapa-bloco { display: flex; flex-direction: column; gap: 8px; }
+.mapa-bloco a { color: var(--lagoa); font-weight: 600; }
+.mapa { min-height: 300px; }
 }

@@ -128,7 +128,10 @@
         </table>
         <a class="botao" href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
       </div>
-      <iframe class="mapa" title="Mapa da região da Pampulha" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-43.995%2C-19.865%2C-43.955%2C-19.838&amp;layer=mapnik"></iframe>
+      <div class="mapa-bloco">
+        <iframe class="mapa" sandbox="allow-scripts allow-same-origin" title="Mapa da região da Pampulha" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-43.995%2C-19.865%2C-43.955%2C-19.838&amp;layer=mapnik"></iframe>
+        <a href="https://www.openstreetmap.org/#map=15/-19.851/-43.975" target="_blank" rel="noopener">Abrir mapa maior</a>
+      </div>
     </section>
   </main>
 
@@ -139,7 +142,8 @@
   </footer>
 
   <script>
-    // Mostra se a clínica está aberta agora (horário de Brasília)
+    // Mostra se a clínica está aberta agora (horário de Brasília).
+    // Se mudar os horários, mude também a tabela "Horários" acima. Feriados não são considerados.
     (function () {
       var agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
       var dia = agora.getDay(), h = agora.getHours();
