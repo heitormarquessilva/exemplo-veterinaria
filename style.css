@@ -1,0 +1,143 @@
+:root {
+  --lagoa: #14453d;
+  --lagoa-escura: #0d2f29;
+  --ipe: #f2c230;
+  --papel: #eef3ef;
+  --tinta: #1b2623;
+  --suave: #4b5b56;
+  --linha: #c9d6cf;
+  --raio: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: "Young Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0 0 .5em;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+h3 { font-size: 1.3rem; }
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ipe); outline-offset: 3px; border-radius: 4px; }
+
+.pular { position: absolute; left: -999px; top: 8px; background: var(--ipe); padding: 8px 12px; z-index: 10; }
+.pular:focus { left: 8px; }
+
+/* Topo */
+.topo {
+  display: flex; align-items: center; gap: 24px;
+  padding: 16px clamp(16px, 4vw, 48px);
+  max-width: 1240px; margin: 0 auto;
+}
+.marca { display: flex; align-items: center; gap: 10px; font-family: "Young Serif", serif; font-size: 1.25rem; text-decoration: none; color: var(--lagoa); }
+.marca svg { width: 38px; height: 38px; color: var(--lagoa); }
+.topo nav { display: flex; gap: 22px; margin-left: auto; }
+.topo nav a { text-decoration: none; font-weight: 500; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.botao {
+  display: inline-block; background: var(--lagoa); color: #fff;
+  padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none;
+}
+.botao:hover { background: var(--lagoa-escura); }
+.botao-pequeno { padding: 10px 18px; }
+.link-forte { font-weight: 600; color: var(--lagoa); text-underline-offset: 4px; }
+
+/* Abertura */
+.abertura {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center;
+  max-width: 1240px; margin: 0 auto; padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px) 80px;
+}
+.lead { font-size: 1.2rem; color: var(--suave); max-width: 34em; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+
+.abertura-foto { position: relative; margin: 0; }
+.abertura-foto img {
+  aspect-ratio: 1; object-fit: cover; width: 100%;
+  border-radius: 48% 48% var(--raio) var(--raio); /* arco, como janela de casa antiga */
+}
+.placa {
+  position: absolute; left: -28px; bottom: 32px;
+  background: var(--ipe); color: var(--tinta);
+  padding: 16px 20px; border-radius: var(--raio);
+  max-width: 290px; box-shadow: 0 12px 30px rgba(13, 47, 41, .25);
+}
+.placa strong { display: block; font-family: "Young Serif", serif; font-weight: 400; font-size: 1.15rem; line-height: 1.25; }
+.placa span { font-size: .92rem; }
+.placa.aberto strong::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  background: #1f7a3a; margin-right: 8px; vertical-align: middle;
+}
+
+/* Serviços */
+.servicos { background: var(--lagoa); color: #f4f8f5; padding: 88px max(clamp(16px, 4vw, 48px), calc((100% - 1140px) / 2)); }
+.intro { color: inherit; opacity: .85; max-width: 40em; margin-bottom: 48px; }
+.lista-servicos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 auto; border-top: 1px solid rgba(255,255,255,.25); }
+.lista-servicos > div { padding: 28px 28px 32px 0; border-bottom: 1px solid rgba(255,255,255,.25); }
+.lista-servicos dt { font-family: "Young Serif", serif; font-size: 1.45rem; margin-bottom: 8px; }
+.lista-servicos dd { margin: 0; opacity: .9; max-width: 30em; }
+.lista-servicos .destaque dt { color: var(--ipe); }
+
+/* Fotos */
+.faixa-foto { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; padding: 12px; }
+.faixa-foto img { width: 100%; height: clamp(220px, 32vw, 420px); object-fit: cover; border-radius: var(--raio); }
+
+/* Equipe */
+.equipe { max-width: 1140px; margin: 0 auto; padding: 88px clamp(16px, 4vw, 48px); }
+.equipe .intro { color: var(--suave); opacity: 1; }
+.pessoas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.pessoas li { border-left: 4px solid var(--ipe); padding-left: 18px; }
+.cargo { font-size: .92rem; color: var(--lagoa); font-weight: 600; margin: 0 0 8px; }
+.pessoas p { margin-top: 0; }
+.nota { font-size: .9rem; color: var(--suave); margin-top: 40px; }
+
+/* Onde */
+.onde {
+  display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px;
+  max-width: 1240px; margin: 0 auto 80px; padding: 0 clamp(16px, 4vw, 48px);
+}
+address { font-style: normal; font-size: 1.2rem; }
+.onde-texto p { color: var(--suave); }
+.horarios { border-collapse: collapse; width: 100%; margin: 24px 0 32px; }
+.horarios caption { text-align: left; font-family: "Young Serif", serif; font-size: 1.3rem; margin-bottom: 8px; }
+.horarios th, .horarios td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.horarios th { font-weight: 500; }
+.horarios td { text-align: right; }
+.mapa { width: 100%; min-height: 420px; height: 100%; border: 0; border-radius: var(--raio); }
+
+/* Rodapé */
+.rodape { background: var(--lagoa-escura); color: #d5e2dc; padding: 40px clamp(16px, 4vw, 48px); font-size: .92rem; }
+.rodape p { max-width: 1140px; margin: 0 auto 6px; }
+.assinatura { margin-top: 18px !important; }
+.assinatura a { color: var(--ipe); }
+
+/* Celular */
+@media (max-width: 900px) {
+  .abertura, .onde { grid-template-columns: 1fr; }
+  .lista-servicos { grid-template-columns: 1fr 1fr; }
+  .pessoas { grid-template-columns: 1fr 1fr; }
+  .placa { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+}
+@media (max-width: 600px) {
+  .topo nav { display: none; }
+  .topo .botao-pequeno { margin-left: auto; }
+  .lista-servicos, .pessoas, .faixa-foto { grid-template-columns: 1fr; }
+  .lista-servicos > div { padding-right: 0; }
+  .mapa { min-height: 300px; }
+}
