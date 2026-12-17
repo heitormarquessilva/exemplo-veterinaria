@@ -111,7 +111,7 @@ a { color: inherit; }
 /* Onde */
 .onde {
   display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px;
-  max-width: 1240px; margin: 0 auto 80px; padding: 0 clamp(16px, 4vw, 48px);
+  max-width: 1240px; margin: 80px auto; padding: 0 clamp(16px, 4vw, 48px);
 }
 address { font-style: normal; font-size: 1.2rem; }
 .onde-texto p { color: var(--suave); }
@@ -138,8 +138,12 @@ address { font-style: normal; font-size: 1.2rem; }
   .placa { left: 12px; right: 12px; bottom: 12px; max-width: none; }
 }
 @media (max-width: 600px) {
-  .topo { flex-wrap: wrap; gap: 12px 16px; }
-  .topo .botao-pequeno { margin-left: auto; }
+  .topo { flex-wrap: wrap; gap: 12px; }
+  /* nome e botão Agendar sempre na mesma linha */
+  .marca { gap: 8px; font-size: clamp(.9rem, 4.5vw, 1.25rem); white-space: nowrap; }
+  .marca svg { width: 32px; height: 32px; }
+  .topo .botao-pequeno { margin-left: auto; padding: 9px 15px; font-size: .95rem; }
+  .onde { margin: 56px auto; }
   .topo nav { order: 3; width: 100%; margin-left: 0; gap: 18px; }
   .lista-servicos, .pessoas, .faixa-foto { grid-template-columns: 1fr; }
   .lista-servicos > div { padding-right: 0; }
